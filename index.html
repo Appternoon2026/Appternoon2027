@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10283d">
+  <meta name="description" content="Appternoon is a Philippine software and information security company in formation. An idea from 2019, reimagined for 2027.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Appternoon — Building better days through software">
+  <meta property="og:description" content="Software, design and information security with a fresh perspective. Launching in 2027.">
+  <meta property="og:url" content="https://appternoon.org/">
+  <meta property="og:image" content="https://appternoon.org/assets/appternoon-logo.webp">
+  <link rel="icon" type="image/webp" href="./assets/appternoon-logo.webp">
+  <title>Appternoon — Launching in 2027</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #10283d;
+      --ink-soft: #435669;
+      --sky: #00a8dc;
+      --sky-deep: #087da5;
+      --sky-pale: #e8f8fc;
+      --white: #fff;
+      --paper: #fbfcfc;
+      --line: #d9e6eb;
+      --mango: #ffc779;
+      --coral: #fb987f;
+      --radius: 22px;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button, summary { font: inherit; }
+    ::selection { background: #bfeefa; color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--sky-deep); outline-offset: 4px; }
+    .skip-link { position: absolute; z-index: 100; left: 16px; top: -64px; padding: 12px 16px; color: var(--white); background: var(--ink); border-radius: 0 0 12px 12px; }
+    .skip-link:focus { top: 0; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+
+    .announcement { background: var(--ink); color: #d3eff7; text-align: center; padding: 10px 16px; font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .announcement .spark { color: var(--mango); margin-right: 6px; }
+    .site-header { position: relative; z-index: 20; background: rgba(255,255,255,.96); border-bottom: 1px solid #eef2f4; }
+    .nav-row { min-height: 89px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; flex: 0 0 auto; align-items: center; width: 168px; height: 65px; overflow: hidden; border-radius: 9px; }
+    .brand img { width: 168px; height: 73px; object-fit: cover; object-position: center center; }
+    .desktop-nav { display: flex; align-items: center; gap: 36px; }
+    .desktop-nav a { font-size: .9rem; font-weight: 700; text-decoration: none; transition: color .2s ease; }
+    .desktop-nav a:hover { color: var(--sky-deep); }
+    .desktop-nav .nav-cta { padding: 12px 19px; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+    .desktop-nav .nav-cta:hover { background: var(--sky-pale); }
+    .mobile-nav { display: none; position: relative; }
+    .mobile-nav summary { list-style: none; cursor: pointer; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; font-weight: 700; font-size: .9rem; }
+    .mobile-nav summary::-webkit-details-marker { display: none; }
+    .mobile-menu { position: absolute; right: 0; top: 52px; min-width: 180px; display: grid; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 8px; box-shadow: 0 18px 45px rgba(16,40,61,.14); }
+    .mobile-menu a { padding: 11px 12px; text-decoration: none; border-radius: 8px; font-weight: 700; }
+    .mobile-menu a:hover { background: var(--sky-pale); }
+
+    .hero { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(ellipse at 74% 39%, #def5fc 0%, #effaff 37%, #f7fbfc 80%); }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .4; background-image: radial-gradient(#b7dfe9 .8px, transparent .8px); background-size: 26px 26px; mask-image: linear-gradient(to right, transparent 13%, #000 100%); }
+    .hero-grid { min-height: 600px; display: grid; grid-template-columns: 1fr .98fr; align-items: center; gap: clamp(20px, 5vw, 72px); padding-block: 72px 96px; }
+    .hero-copy { position: relative; z-index: 1; padding-block: 24px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: var(--sky-deep); font-weight: 800; }
+    .eyebrow .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--sky); box-shadow: 0 0 0 5px #d0f0f8; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 680px; margin: 23px 0 20px; font-size: clamp(3.35rem, 6vw, 5.8rem); line-height: 1.04; letter-spacing: -.062em; font-weight: 800; }
+    h1 .accent { color: var(--sky-deep); }
+    .hero-lead { max-width: 480px; font-size: 1.1rem; line-height: 1.7; color: var(--ink-soft); }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 30px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 13px; min-height: 53px; padding: 13px 22px; border-radius: 999px; background: var(--ink); color: var(--white); font-size: .93rem; font-weight: 750; text-decoration: none; box-shadow: 0 8px 22px rgba(16,40,61,.13); transition: transform .2s ease, background .2s ease; }
+    .button:hover { background: #194967; transform: translateY(-2px); }
+    .hero-tagline { color: #607081; font-size: .85rem; line-height: 1.45; font-weight: 600; }
+    .hero-art { min-height: 472px; position: relative; display: grid; place-items: center; }
+    .hero-art::before { content: ""; position: absolute; width: 86%; aspect-ratio: 1; border: 1.5px dashed #98dbe9; border-radius: 50%; top: 1%; left: 8%; transform: rotate(-15deg); }
+    .hero-art::after { content: ""; position: absolute; z-index: -1; width: 74%; height: 76%; right: 3%; bottom: 2%; background: #b2eaf6; border-radius: 38% 62% 52% 48% / 45% 38% 62% 55%; filter: blur(20px); opacity: .6; }
+    .art-card { position: relative; width: min(100%, 500px); padding: 28px 27px 22px; background: var(--white); border: 1px solid #dceaf0; border-radius: 28px; box-shadow: 0 30px 65px rgba(12,74,101,.14); transform: rotate(-3deg); }
+    .art-card-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #678190; }
+    .art-card-top .window-dots { display: inline-flex; gap: 5px; }
+    .art-card-top .window-dots i { width: 7px; height: 7px; background: var(--sky); border-radius: 50%; }
+    .art-card-top .window-dots i:nth-child(2) { background: var(--mango); }
+    .art-card-top .window-dots i:nth-child(3) { background: var(--coral); }
+    .art-logo { margin-top: 15px; height: 230px; overflow: hidden; background: #fff; border-radius: 15px; }
+    .art-logo img { width: 100%; height: 100%; object-fit: cover; object-position: center center; }
+    .art-card-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; border-top: 1px solid #e9eff2; padding-top: 17px; }
+    .art-card-bottom strong { display: block; letter-spacing: -.03em; font-size: 1.12rem; }
+    .art-card-bottom small { display: block; margin-top: 5px; color: #657888; font-size: .74rem; }
+    .art-arrow { font-size: 2.1rem; line-height: 1; color: var(--sky-deep); }
+    .art-sticker { position: absolute; top: 4px; right: -3px; z-index: 2; width: 100px; height: 100px; padding: 22px 10px; transform: rotate(13deg); background: var(--mango); border: 4px solid var(--paper); border-radius: 50%; display: grid; place-items: center; text-align: center; color: var(--ink); font-size: .72rem; font-weight: 850; line-height: 1.22; box-shadow: 0 8px 20px rgba(9,57,80,.09); }
+    .art-note { position: absolute; z-index: 2; bottom: -1px; left: -12px; background: var(--ink); color: var(--white); padding: 12px 15px; border-radius: 12px; font-size: .76rem; font-weight: 700; transform: rotate(-4deg); box-shadow: 0 12px 28px rgba(16,40,61,.2); }
+
+    .strip { background: #fff; border-block: 1px solid #e7edef; }
+    .strip-inner { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 27px; padding-block: 26px; }
+    .strip-label { font-size: .75rem; font-weight: 800; color: var(--sky-deep); letter-spacing: .13em; text-transform: uppercase; white-space: nowrap; }
+    .strip-text { color: var(--ink); font-size: clamp(1.04rem, 2vw, 1.3rem); letter-spacing: -.03em; font-weight: 700; }
+
+    .section { padding-block: 110px; }
+    .kicker { display: block; margin-bottom: 14px; color: var(--sky-deep); font-size: .77rem; font-weight: 800; text-transform: uppercase; letter-spacing: .15em; }
+    .section-heading { font-size: clamp(2.45rem, 4.8vw, 4.25rem); max-width: 760px; line-height: 1.1; letter-spacing: -.055em; margin-bottom: 14px; }
+    .section-intro { color: var(--ink-soft); line-height: 1.75; font-size: 1rem; max-width: 640px; }
+    .services-grid { margin-top: 42px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+    .service { display: flex; flex-direction: column; min-height: 250px; padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); transition: transform .22s ease, box-shadow .22s ease; }
+    .service:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(16,40,61,.07); }
+    .service .service-number { font-size: .75rem; font-weight: 800; color: var(--sky-deep); letter-spacing: .12em; }
+    .service .service-doodle { margin-left: auto; font-size: 1.7rem; line-height: 1; color: #98cad8; }
+    .service h3 { margin-top: auto; margin-bottom: 10px; font-size: 1.25rem; letter-spacing: -.04em; }
+    .service p { margin-bottom: 0; color: var(--ink-soft); font-size: .88rem; line-height: 1.6; }
+    .service.featured { background: var(--ink); border-color: var(--ink); color: var(--white); }
+    .service.featured .service-number, .service.featured .service-doodle { color: #92e1f1; }
+    .service.featured p { color: #d1e3ec; }
+    .service.featured .soon-label { display: inline-block; align-self: flex-start; margin-top: 12px; padding: 5px 9px; background: rgba(255,255,255,.12); border-radius: 999px; color: #ddf9ff; font-size: .67rem; text-transform: uppercase; letter-spacing: .09em; font-weight: 750; }
+
+    .about { background: #eef7f9; }
+    .about-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: clamp(45px, 8vw, 120px); }
+    .about-timeline { align-self: start; padding: 23px 26px 15px; background: var(--white); border: 1px solid #deecef; border-radius: 24px; box-shadow: 0 18px 40px rgba(16,40,61,.05); }
+    .timeline-row { display: grid; grid-template-columns: 72px 1fr; gap: 20px; position: relative; padding: 16px 0 24px; }
+    .timeline-row:not(:last-child)::before { content: ""; position: absolute; width: 2px; top: 34px; bottom: -6px; left: 35px; background: #bbe4ed; }
+    .timeline-year { position: relative; display: grid; place-items: center; width: 70px; height: 44px; border-radius: 13px; color: var(--sky-deep); background: #e6f8fb; font-size: .84rem; font-weight: 800; }
+    .timeline-row:last-child .timeline-year { color: var(--ink); background: var(--mango); }
+    .timeline-row h3 { margin: 2px 0 5px; font-size: 1rem; letter-spacing: -.02em; }
+    .timeline-row p { margin: 0; color: var(--ink-soft); font-size: .82rem; line-height: 1.5; }
+    .about-copy { align-self: center; }
+    .about-copy p { max-width: 600px; color: var(--ink-soft); font-size: 1rem; line-height: 1.8; }
+    .about-copy .founders { margin-top: 21px; padding-top: 18px; border-top: 1px solid #cfdfe4; color: var(--ink); font-size: .88rem; font-weight: 700; }
+
+    .closing { position: relative; overflow: hidden; padding-block: 97px; background: var(--ink); color: var(--white); }
+    .closing::before { content: ""; position: absolute; right: -60px; top: -182px; width: 550px; height: 550px; border: 1px solid rgba(154,226,244,.24); border-radius: 50%; box-shadow: 0 0 0 72px rgba(154,226,244,.04), 0 0 0 144px rgba(154,226,244,.03); }
+    .closing .kicker { color: #9be5f5; }
+    .closing h2 { position: relative; max-width: 860px; margin: 0 0 16px; font-size: clamp(2.6rem, 5vw, 4.7rem); line-height: 1.1; letter-spacing: -.06em; }
+    .closing p { position: relative; max-width: 550px; color: #c9dfeb; line-height: 1.7; }
+    .closing-mark { color: var(--mango); }
+    .site-footer { background: #0c2132; color: #b7cedb; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px; min-height: 92px; font-size: .82rem; }
+    .footer-inner strong { color: var(--white); font-size: 1.07rem; letter-spacing: -.04em; }
+    .footer-inner span { margin-left: 13px; }
+    .footer-inner a { color: #dff7ff; text-decoration: underline; text-underline-offset: 4px; }
+
+    @media (max-width: 880px) {
+      .desktop-nav { display: none; }
+      .mobile-nav { display: block; }
+      .hero-grid { grid-template-columns: 1fr; padding-block: 66px 86px; gap: 20px; }
+      .hero-copy { padding-bottom: 0; }
+      .hero-art { min-height: 450px; max-width: 550px; width: 100%; margin-inline: auto; }
+      .about-grid { grid-template-columns: 1fr; gap: 50px; }
+      .about-timeline { order: 2; }
+      .services-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 36px, 1160px); }
+      .announcement { padding-block: 9px; font-size: .64rem; }
+      .nav-row { min-height: 74px; }
+      .brand { width: 142px; height: 55px; }
+      .brand img { width: 142px; height: 64px; }
+      .desktop-nav { display: none; }
+      .mobile-nav { display: block; }
+      .hero-grid { min-height: unset; padding-top: 49px; }
+      h1 { font-size: clamp(3.1rem, 12vw, 4.65rem); }
+      .hero-lead { font-size: 1rem; }
+      .hero-art { min-height: 340px; }
+      .art-card { width: 91%; padding: 16px 17px; border-radius: 20px; }
+      .art-logo { height: 160px; }
+      .art-sticker { right: 2px; top: 8px; width: 77px; height: 77px; font-size: .6rem; padding: 12px; }
+      .art-note { left: 1px; font-size: .67rem; }
+      .art-card-bottom strong { font-size: .92rem; }
+      .strip-inner { grid-template-columns: 1fr; gap: 9px; padding-block: 23px; }
+      .section { padding-block: 76px; }
+      .services-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 30px; }
+      .service { min-height: 210px; }
+      .closing { padding-block: 75px; }
+      .footer-inner { padding-block: 24px; }
+      .footer-inner span { display: block; margin: 7px 0 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="announcement"><span class="spark" aria-hidden="true">✳</span> An idea from 2019. A new chapter in 2027.</div>
+  <header class="site-header" id="home">
+    <div class="wrap nav-row">
+      <a class="brand" href="#home" aria-label="Appternoon, back to top"><img src="./assets/appternoon-logo.webp" width="2048" height="2048" alt="Appternoon cloud and keyhole logo"></a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#about">Our story</a><a href="#services">What we do</a><a class="nav-cta" href="#launch">Launching in 2027 <span aria-hidden="true">↗</span></a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>Menu <span aria-hidden="true">☰</span></summary>
+        <nav class="mobile-menu" aria-label="Mobile navigation"><a href="#home">Home</a><a href="#about">Our story</a><a href="#services">What we do</a><a href="#launch">Launching in 2027</a></nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="dot" aria-hidden="true"></span> Philippine software &amp; information security</div>
+          <h1 id="hero-title">Good ideas deserve <span class="accent">better software.</span></h1>
+          <p class="hero-lead">From useful digital products to more trustworthy online experiences, we're bringing Appternoon back for what's next.</p>
+          <div class="hero-actions"><a class="button" href="#services">Explore what we're building <span aria-hidden="true">↗</span></a><span class="hero-tagline">Building better days<br>through software.</span></div>
+        </div>
+        <div class="hero-art" aria-label="Appternoon's original logo, presented for a new chapter">
+          <div class="art-card">
+            <div class="art-card-top"><span>The next chapter / Appternoon</span><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <div class="art-logo"><img src="./assets/appternoon-logo.webp" width="2048" height="2048" alt=""></div>
+            <div class="art-card-bottom"><div><strong>Same curiosity. Clearer purpose.</strong><small>Made for the people on the other side of the screen.</small></div><span class="art-arrow" aria-hidden="true">↗</span></div>
+          </div>
+          <div class="art-sticker" aria-hidden="true">HELLO<br>AGAIN!<br>✳</div>
+          <div class="art-note">Launching in 2027 <span aria-hidden="true">↗</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="strip"><div class="wrap strip-inner"><span class="strip-label">Our point of view</span><span class="strip-text">Make it useful. Make it thoughtful. Make it safer.</span></div></div>
+
+    <section class="section" id="services" aria-labelledby="services-heading">
+      <div class="wrap">
+        <span class="kicker">01 / What we do</span>
+        <h2 class="section-heading" id="services-heading">Big ideas need good hands.</h2>
+        <p class="section-intro">Appternoon is taking shape around software, design and information security. These are the services we plan to bring to life as we launch.</p>
+        <div class="services-grid">
+          <article class="service"><span class="service-number">01 / DIGITAL</span><span class="service-doodle" aria-hidden="true">↗</span><h3>Website creation</h3><p>Clear, responsive websites built to help people find what matters and act on it.</p></article>
+          <article class="service"><span class="service-number">02 / CREATIVE</span><span class="service-doodle" aria-hidden="true">✳</span><h3>Graphic design</h3><p>Visual identities and digital design that give good ideas a memorable shape.</p></article>
+          <article class="service featured"><span class="service-number">03 / TRUST</span><span class="service-doodle" aria-hidden="true">◎</span><h3>Information security</h3><p>Security-minded workflows, including identity verification and KYC/KYB tools in development.</p><span class="soon-label">In development</span></article>
+          <article class="service"><span class="service-number">04 / BUILD</span><span class="service-doodle" aria-hidden="true">&lt;/&gt;</span><h3>App development &amp; deployment</h3><p>Practical applications shaped from early prototype through launch planning.</p></article>
+          <article class="service"><span class="service-number">05 / INFRASTRUCTURE</span><span class="service-doodle" aria-hidden="true">▣</span><h3>Hardware procurement</h3><p>Fit-for-purpose equipment sourcing to support the systems behind the work.</p></article>
+          <article class="service"><span class="service-number">06 / PARTNERSHIPS</span><span class="service-doodle" aria-hidden="true">↝</span><h3>White-label solutions</h3><p>Adaptable software experiences designed to feel at home under a partner's brand.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-heading">
+      <div class="wrap about-grid">
+        <div class="about-timeline" aria-label="Appternoon timeline">
+          <div class="timeline-row"><div class="timeline-year">2019</div><div><h3>First spark</h3><p>Appternoon began with a simple idea: make everyday life a little better through software.</p></div></div>
+          <div class="timeline-row"><div class="timeline-year">2026</div><div><h3>A fresh start</h3><p>The idea returned in Q4, with a wider vision and a clearer direction.</p></div></div>
+          <div class="timeline-row"><div class="timeline-year">2027</div><div><h3>The next chapter</h3><p>Preparing to launch, with useful software and trust at the heart of the work.</p></div></div>
+        </div>
+        <div class="about-copy">
+          <span class="kicker">02 / Our story</span>
+          <h2 class="section-heading" id="about-heading">An idea worth returning to.</h2>
+          <p>Appternoon started in 2019 with a simple ambition: build software that could make everyday life a little better. Our first experiment did not become the company we imagined, and the plan was put aside. The curiosity behind it stayed.</p>
+          <p>In the fourth quarter of 2026, we picked the idea back up with new perspective. What began with an app now has a broader purpose: to build useful digital products and help make the systems people depend on more trustworthy.</p>
+          <p>We're preparing for a 2027 launch, with the ambition to earn a meaningful place in the Philippine software and information security industry through careful, practical work.</p>
+          <p class="founders">Founded by Luke de Leon and Edmar Samortin.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="launch" aria-labelledby="launch-heading">
+      <div class="wrap">
+        <span class="kicker">A little anticipation is a good thing</span>
+        <h2 id="launch-heading">A new Appternoon is <span class="closing-mark">on its way.</span></h2>
+        <p>We're shaping the next version of this idea with intention. Our public launch is planned for 2027. For now, thanks for stopping by.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><div><strong>Appternoon</strong><span>Building better days through software.</span></div><div>Philippines · Pre-launch · <a href="#home">Back to top ↑</a></div></div></footer>
+</body>
+</html>
